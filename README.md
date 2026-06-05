@@ -59,7 +59,7 @@ AI 任务结果优先写入文件，并在任务表中记录相对路径，避�
 
 - `backend/`：FastAPI 后端、数据库连接、任务模型和线程池任务调度。
 - `backend/vendor/`：Python vendored 运行依赖，包括 FastAPI 及其必要依赖。
-- `frontend/`：Vue 3 + Vite + Element Plus 前端。API 请求、共享类型、页面组件和样式分别放在 `src/api/`、`src/types/`、`src/views/`、`src/styles/`。
+- `frontend/`：Vue 3 + Vite + Element Plus 前端。API 请求、共享类型、页面组件和样式分别放在 `src/api/`、`src/types/`、`src/views/`、`src/styles/`。并且使用'Hash路由'。
 - `docs/`：数据库设计和服务器部署参考。
 - `AGENTS.md`：AI Agent 必读执行规则。
 
