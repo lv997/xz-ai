@@ -29,15 +29,17 @@ npm run build
 
 静态资源可以由任意合适的 Web 服务、对象存储或平台托管能力提供。
 
+当前线上路径约定为 `/xzai/`，前端构建默认 `base` 也是 `/xzai/`。Vue 使用 hash 路由，因此页面 URL 应类似 `/xzai/#/`，不要依赖 Nginx 对前端子路由做 history fallback。
+
 ## 后端服务
 
 后端通常以 ASGI 服务运行，例如：
 
 ```bash
-uvicorn backend.main:app --host 127.0.0.1 --port 8000
+uvicorn app.main:app --host 127.0.0.1 --port 8765
 ```
 
-生产环境可根据实际需要增加 worker、日志、超时和健康检查配置。具体启动方式应以服务器资源、部署平台和项目实际代码为准。
+本项目 `backend/run.py` 默认监听 `127.0.0.1:8765`，也可以通过 `PORT` 环境变量覆盖。生产环境可根据实际需要增加 worker、日志、超时和健康检查配置。具体启动方式应以服务器资源、部署平台和项目实际代码为准。
 
 ## 反向代理
 
@@ -45,8 +47,10 @@ uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
 需要关注：
 
-- 前端 SPA fallback。
-- `/api/` 转发到 FastAPI。
+- 前端静态资源挂载路径，当前为 `/xzai`。
+- Vue hash 路由，当前不要求前端 history fallback。
+- `/xzai/api/health` 转发到 FastAPI `/health`。
+- `/xzai/api/` 转发到 FastAPI `/api/`。
 - 上传和下载接口的超时时间。
 - 结果文件下载权限。
 - HTTPS 证书和域名配置。
@@ -75,6 +79,9 @@ uvicorn backend.main:app --host 127.0.0.1 --port 8000
 DATABASE_URL=mysql+mysqlconnector://user:password@host:3306/vibe_shop?charset=utf8mb4
 STORAGE_DIR=/var/lib/xz-ai/storage
 OPENAI_API_KEY=your_api_key
+PORT=8765
+VITE_PUBLIC_BASE_PATH=/xzai/
+VITE_API_BASE_URL=/xzai/api
 ```
 
 不要把真实密钥、数据库密码或生产域名私密配置提交到仓库。

@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import { ElMessage } from "element-plus";
 
+import { buildApiUrl } from "@/api/http";
 import { createTask, getTask } from "@/api/tasks";
 import type { TaskResponse } from "@/types/task";
 
@@ -15,7 +16,7 @@ const downloadUrl = computed(() => {
   if (!task.value || task.value.status !== "success" || !task.value.result_file) {
     return null;
   }
-  return `/api/tasks/${task.value.task_id}/download`;
+  return buildApiUrl(`/tasks/${task.value.task_id}/download`);
 });
 
 const statusType = computed(() => {

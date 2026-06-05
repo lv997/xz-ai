@@ -12,6 +12,7 @@
 ## 项目边界
 
 - 前端在 `frontend/`，使用 Vue 3、Vite、Element Plus、TypeScript。
+- 线上前端挂载在 `/xzai/`，必须使用 Vue hash 路由，避免和既有 PHP 站点的 Nginx rewrite 冲突。
 - 前端 API 请求放在 `frontend/src/api/`，共享类型放在 `frontend/src/types/`，页面级组件放在 `frontend/src/views/`，全局样式放在 `frontend/src/styles/`。
 - 后端在 `backend/`，使用 FastAPI、同步 SQLAlchemy、MySQL。
 - Python 运行依赖 vendored 到 `backend/vendor/`，后端通过 `run.py` 和 `app/__init__.py` 优先从该目录加载依赖。
@@ -31,7 +32,7 @@
 - 前端应围绕实际工具工作台构建，不做营销落地页。
 - 新功能应优先提供可操作表单、任务状态、结果下载和错误提示。
 - 不要把 API 请求、类型声明和页面状态全部写进 `App.vue`；`App.vue` 只作为应用入口组合页面。
-- 访问后端统一通过 `VITE_API_BASE_URL` 和 `src/api/` 封装，开发代理目标使用 `VITE_DEV_API_PROXY_TARGET`。
+- 访问后端统一通过 `VITE_API_BASE_URL` 和 `src/api/` 封装，线上默认 API 前缀是 `/xzai/api`，开发代理目标使用 `VITE_DEV_API_PROXY_TARGET`。
 - UI 使用 Element Plus 现有组件，保持简单、密集、可扫描。
 
 ## 文档约束

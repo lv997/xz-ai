@@ -18,7 +18,7 @@ AI Agent 项目入口文档。更具体的 Agent 执行规则见 [AGENTS.md](AGE
 
 | 层级 | 默认技术 |
 | --- | --- |
-| 前端 | Vue 3, Vite, Element Plus, TypeScript |
+| 前端 | Vue 3, Vite, Vue Router hash mode, Element Plus, TypeScript |
 | 后端 | Python 3.10+, FastAPI, Pydantic |
 | ORM | SQLAlchemy 2.x 同步模式 |
 | 数据库 | MySQL 8.0+, MySQL Connector/Python |
@@ -59,7 +59,7 @@ AI 任务结果优先写入文件，并在任务表中记录相对路径，避�
 
 - `backend/`：FastAPI 后端、数据库连接、任务模型和线程池任务调度。
 - `backend/vendor/`：Python vendored 运行依赖，包括 FastAPI 及其必要依赖。
-- `frontend/`：Vue 3 + Vite + Element Plus 前端。API 请求、共享类型、页面组件和样式分别放在 `src/api/`、`src/types/`、`src/views/`、`src/styles/`。并且使用'Hash路由'。
+- `frontend/`：Vue 3 + Vite + Element Plus 前端。线上挂载在 `/xzai/`，使用 Vue Router hash 模式。API 请求、共享类型、页面组件和样式分别放在 `src/api/`、`src/types/`、`src/views/`、`src/styles/`。
 - `docs/`：数据库设计和服务器部署参考。
 - `AGENTS.md`：AI Agent 必读执行规则。
 
@@ -81,6 +81,10 @@ AI 任务结果优先写入文件，并在任务表中记录相对路径，避�
 DATABASE_URL=mysql+mysqlconnector://user:password@127.0.0.1:3306/vibe_shop?charset=utf8mb4
 STORAGE_DIR=./storage
 OPENAI_API_KEY=your_api_key
+PORT=8765
+VITE_PUBLIC_BASE_PATH=/xzai/
+VITE_API_BASE_URL=/xzai/api
+VITE_DEV_API_PROXY_TARGET=http://127.0.0.1:8765
 ```
 
 后端依赖已 vendored 到 `backend/vendor/`。新增或升级 Python 依赖时，先修改 `backend/requirements.txt`，再执行：
@@ -104,6 +108,13 @@ npm run dev
 ```
 
 首次运行任务接口前，需要先按 [docs/database.md](docs/database.md) 初始化 MySQL 表。
+
+线上路由约定：
+
+- 前端静态资源挂载在 `/xzai/`。
+- 前端页面使用 hash 路由，例如 `/xzai/#/`。
+- 后端默认监听 `127.0.0.1:8765`。
+- Nginx 将 `/xzai/api/health` 转发到后端 `/health`，将 `/xzai/api/` 转发到后端 `/api/`。
 
 ## AI Agent 工作方式
 
